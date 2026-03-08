@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dev Stack Linkboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <meta
+      name="description"
+      content="Hand-crafted scoreboard of the services, runtimes, and AI tools that make up the dev-stack ecosystem."
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Dev Stack Reference</p>
+        <h1>Every useful link for the stack, neatly grouped.</h1>
+        <p class="lead">
+          This single page collects the runtime, database, deployment, automation, and AI helpers that
+          power the workflow. Drop this on GitHub Pages (or serve it from any static host) and you'll
+          have the pointer board ready for your team.
+        </p>
+        <div class="hero-meta">
+          <span>Last refreshed: March 8, 2026</span>
+          <span>Static ready / GitHub Pages friendly</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="stack-section">
+          <div class="section-header">
+            <h2>Backend & Orchestration</h2>
+            <p>Runtimes, CLI copilots, and automation tools used during development and local orchestration.</p>
+          </div>
+          <div class="card-grid">
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://nodejs.org/en/" target="_blank" rel="noreferrer">Node.js</a>
+                <span class="tag">runtime</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> As the JavaScript runtime for APIs, bundlers, and tooling, Node.js keeps the
+                backend stack reactive and fast.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Follow the official download page or <code>nvm install node</code> to track the latest
+                release, run <code>node -v</code>, and keep <code>npx</code> commands available for local scripting and dev servers.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://www.python.org/downloads/" target="_blank" rel="noreferrer">Python</a>
+                <span class="tag">language</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> General-purpose scripting, automation, machine learning, and CLI glue for the stack.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Grab the latest installer from python.org or <code>pyenv install 3.x</code> and keep
+                <code>python -m venv env &amp;&amp; source env/bin/activate</code> as the baseline for quick prototypes.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://github.com/" target="_blank" rel="noreferrer">Git / GitHub</a>
+                <span class="tag">version control</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Distributed version control plus remote hosting for collaboration, code review,
+                and CI/CD triggers.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Install Git, run <code>git init</code>, and connect your repo with <code>git remote add origin</code> or
+                <code>gh repo clone</code> before pushing; hook Webhooks or GitHub Actions to stage deployments.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://n8n.io/" target="_blank" rel="noreferrer">n8n</a>
+                <span class="tag">automation</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Local automation orchestrator that connects APIs, databases, and CLIs into
+                repeatable workflows.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Run <code>docker run -it --rm -p 5678:5678 n8nio/n8n</code> or install globally with
+                <code>npm install -g n8n</code> to spin up the UI on <code>localhost:5678</code> before wiring up production triggers.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://github.com/openai/codex" target="_blank" rel="noreferrer">Codex CLI</a>
+                <span class="tag">AI copilot</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> OpenAI's terminal-based coding agent that reads, edits, and runs commands
+                with your approval.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Install via <code>npm install -g @openai/codex</code> or <code>brew install codex</code>, then run
+                <code>codex</code> to authenticate through ChatGPT and keep interactions securely inside your shell.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://claudecode.io/" target="_blank" rel="noreferrer">Claude Code CLI</a>
+                <span class="tag">AI copilot</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Anthropic's CLI for Claude 4/5 reasoning models, tuned for debugging, reviews, and
+                agentic workflows.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> After installing <code>npm install -g @anthropic-ai/claude-code</code>, run
+                <code>claude config set api_key &lt;key&gt;</code> and execute <code>claude</code> to start a session backed by your Claude Max or
+                Anthropic API credentials.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="stack-section">
+          <div class="section-header">
+            <h2>Databases</h2>
+            <p>Document, relational, embedded, and vector stores that keep data accessible during development.</p>
+          </div>
+          <div class="card-grid">
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://www.mongodb.com/try/download/community" target="_blank" rel="noreferrer">MongoDB</a>
+                <span class="tag">document</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> JSON-native document store for flexible schema or telemetry workloads.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Install the community server or <code>docker run -d -p 27017:27017 mongo</code>, then
+                point <code>MONGO_URI</code> to <code>mongodb://localhost:27017/dev</code> for quick iteration.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://www.postgresql.org/download/" target="_blank" rel="noreferrer">PostgreSQL</a>
+                <span class="tag">relational</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> ACID-compliant relational database for transactional services, analytics, and job queues.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Use the native installers or <code>docker run -e POSTGRES_PASSWORD=pw -p 5432:5432 postgres</code>
+                to launch a local cluster, then connect with <code>psql</code> or <code>pgcli</code>.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://sqlite.org/download.html" target="_blank" rel="noreferrer">SQLite</a>
+                <span class="tag">embedded</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Zero-setup file database for reproducible tests, light tooling, or cache layers.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Invoke <code>sqlite3 dev.db</code> or rely on the bundled <code>sqlite3</code> modules in Python
+                and Node for quick reads/writes; migrations live with the file and travel with the repo.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://upstash.com/" target="_blank" rel="noreferrer">Upstash / Vercel Redis</a>
+                <span class="tag">serverless</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Managed Redis and Kafka instances designed for serverless workloads and edge functions.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Mirror the experience with <code>docker run -p 6379:6379 redis/redis-stack</code> and keep
+                the <code>UPSTASH_REDIS_REST_URL</code> or WebSocket endpoints in env vars for staging.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://centamiv.github.io/vektor/" target="_blank" rel="noreferrer">Vektor</a>
+                <span class="tag">vector</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Pure PHP embedded vector database optimized for low-memory ANN searches through HNSW.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Clone the repo, run <code>composer install</code>, <code>mkdir -p data</code>, and launch <code>php -S 0.0.0.0:8000 -t public</code>
+                while keeping <code>data/</code> writable for insert/search calls.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="stack-section">
+          <div class="section-header">
+            <h2>Deployment & Hosting</h2>
+            <p>Where outputs land and how to push updates from the local machine.</p>
+          </div>
+          <div class="card-grid">
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://vercel.com/" target="_blank" rel="noreferrer">Vercel</a>
+                <span class="tag">serverless</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Production-ready static and Serverless Function hosting optimized for Next.js and edge workloads.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Install the CLI (<code>npm i -g vercel</code>), run <code>vercel dev</code> for live preview, then
+                <code>vercel --prod</code> once the GitHub integration or local git tree is ready.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://www.hostinger.com/" target="_blank" rel="noreferrer">Hostinger</a>
+                <span class="tag">managed</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Shared hosting, managed WordPress, and SSH/FTP access for landing pages or monoliths.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Develop locally, test with <code>npm run dev</code> or <code>python -m http.server</code>, then upload
+                <code>public/</code> assets via Hostinger's hPanel file manager, FTP, or the Git deployment feature.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="stack-section">
+          <div class="section-header">
+            <h2>APIs, AI & Observability</h2>
+            <p>External APIs, LLM providers, and AI services that enhance the stack.</p>
+          </div>
+          <div class="card-grid">
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://serpapi.com/" target="_blank" rel="noreferrer">SerpAPI</a>
+                <span class="tag">search API</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> A structured Google SERP API (plus other engines) so you can embed search results
+                without scraping proxies or captchas.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Store the API key, install the SerpAPI SDK (<code>pip install google-search-results</code> or
+                <code>npm install serpapi</code>), then hit <code>https://serpapi.com/search.json?engine=google&amp;q=...&amp;api_key=KEY</code> from dev scripts.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://scrapply.vercel.app/" target="_blank" rel="noreferrer">Scrapply</a>
+                <span class="tag">AI scrape</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Vercel's AI-powered scraper that turns any website into a usable JSON API with natural language prompts.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> The SaaS is hosted on Vercel, so there is no standalone server, but you can
+                prototype against <code>scrapply.vercel.app</code> from local scripts or run <code>vercel dev</code> alongside your integration.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://groq.com" target="_blank" rel="noreferrer">Groq</a>
+                <span class="tag">LLM</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Ultra-fast inference hardware + Groq Cloud API for LLaMA, Mistral, and Gemma-family models.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Keep <code>GROQ_API_KEY</code> in your environment and hit <code>https://api.groq.com/openai/v1/</code>
+                endpoints (or use the Groq SDK) because the actual inference runs on Groq hardware rather than your machine.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://ai.google.dev/docs" target="_blank" rel="noreferrer">Gemini API</a>
+                <span class="tag">LLM</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Google's multimodal Gemini models (Flash, Pro, etc.) available through REST, streaming,
+                and real-time endpoints.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Export <code>GEMINI_API_KEY</code>, then run the GenAI SDK or a <code>curl</code> request to
+                <code>generativelanguage.googleapis.com/v1beta/models/gemini-3.1:generateContent</code> during local testing.
+              </p>
+            </article>
+
+            <article class="stack-card">
+              <div class="card-head">
+                <a href="https://ollama.com/" target="_blank" rel="noreferrer">Ollama</a>
+                <span class="tag">local LLM</span>
+              </div>
+              <p class="card-purpose">
+                <strong>Purpose:</strong> Run open-source LLMs (Mistral, llama3, and other community models) entirely on your machine with a
+                consistent API.
+              </p>
+              <p class="card-note">
+                <strong>Local tip:</strong> Install via <code>brew install ollama</code> or the platform installer, pull a model
+                (<code>ollama pull mistral-7b</code>), and <code>ollama serve --port 11434</code> to expose the REST endpoint locally.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Static dashboard ready for GitHub Pages.</p>
+      </footer>
+    </div>
+  </body>
+</html>
