@@ -65,9 +65,23 @@ body {
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 1.25rem;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.hero-meta .meta-link,
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.hero-meta .meta-link:hover,
+footer a:hover {
+  opacity: 0.8;
+  text-decoration: underline;
 }
 
 main {
@@ -75,6 +89,33 @@ main {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+}
+
+.search-container {
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
+}
+
+#stack-search {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  background: rgba(17, 19, 28, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+#stack-search:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.1), 0 10px 30px -10px rgba(0, 0, 0, 0.5);
 }
 
 .stack-section {
@@ -96,7 +137,7 @@ main {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
 }
 
@@ -110,6 +151,12 @@ main {
   gap: 0.75rem;
   position: relative;
   overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stack-card:hover {
+  border-color: rgba(94, 234, 212, 0.3);
+  transform: translateY(-2px);
 }
 
 .stack-card::after {
@@ -137,6 +184,12 @@ main {
   text-decoration: none;
 }
 
+.card-head a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 .tag {
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 0.1rem 0.65rem;
@@ -162,9 +215,16 @@ main {
 
 code {
   background: rgba(255, 255, 255, 0.08);
-  padding: 0.05rem 0.35rem;
+  padding: 0.1rem 0.4rem;
   border-radius: 0.35rem;
   font-size: 0.9rem;
+  font-family: "Cascadia Code", "Fira Code", monospace;
+  transition: all 0.2s ease;
+}
+
+code:hover {
+  background: rgba(94, 234, 212, 0.15);
+  color: var(--accent);
 }
 
 footer {
@@ -182,5 +242,9 @@ footer {
 
   .card-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
   }
 }
