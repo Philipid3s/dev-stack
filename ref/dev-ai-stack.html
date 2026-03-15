@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev / AI Coding Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --accent: #7b6fff;
+    --accent2: #ff6b6b;
+    --green: #4ade80;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+
+    --cat-ai: #7b6fff;
+    --cat-infra: #4ade80;
+    --cat-auth: #fb923c;
+    --cat-data: #38bdf8;
+    --cat-monitoring: #f472b6;
+    --cat-growth: #facc15;
+    --cat-payments: #34d399;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(123,111,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,111,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Glow orbs */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(123,111,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb2 {
+    position: fixed;
+    bottom: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,107,107,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    margin-bottom: 56px;
+  }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* Cost summary bar */
+  .cost-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 32px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .cost-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-right: 1px solid var(--border);
+  }
+
+  .cost-pill:last-child { border-right: none; }
+
+  .cost-label { color: var(--muted); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .cost-value { color: var(--text); font-weight: 700; }
+  .cost-value.green { color: var(--green); }
+  .cost-value.amber { color: var(--amber); }
+  .cost-value.purple { color: var(--purple); }
+
+  /* Category sections */
+  .category {
+    margin-bottom: 48px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .category:nth-child(1) { animation-delay: 0.05s; }
+  .category:nth-child(2) { animation-delay: 0.10s; }
+  .category:nth-child(3) { animation-delay: 0.15s; }
+  .category:nth-child(4) { animation-delay: 0.20s; }
+  .category:nth-child(5) { animation-delay: 0.25s; }
+  .category:nth-child(6) { animation-delay: 0.30s; }
+  .category:nth-child(7) { animation-delay: 0.35s; }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cat-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cat-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Tool grid */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  /* Tool card */
+  .tool-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: default;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--cat-color, transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg3);
+    transform: translateY(-2px);
+  }
+
+  .tool-card:hover::before {
+    opacity: 0.7;
+  }
+
+  .tool-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tool-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+
+  .tool-card:hover .tool-icon {
+    border-color: var(--cat-color, var(--border-hover));
+  }
+
+  .tool-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .tool-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Badge */
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-free    { background: rgba(74,222,128,0.1);  color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+  .badge-paid    { background: rgba(251,191,36,0.1);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+  .badge-pct     { background: rgba(167,139,250,0.1); color: #a78bfa; border: 1px solid rgba(167,139,250,0.2); }
+  .badge-yr      { background: rgba(251,146,60,0.1);  color: #fb923c; border: 1px solid rgba(251,146,60,0.2); }
+
+  /* Essential tag */
+  .essential-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0.6;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .legend-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+<div class="orb2"></div>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">2025 — 2026</div>
+    <h1>Dev / AI<br><span>Coding Stack</span></h1>
+    <p class="subtitle">// A curated toolkit for shipping fast as a solo dev or small team. Lean on free tiers, pay only where it counts.</p>
+
+    <div class="cost-bar">
+      <div class="cost-pill">
+        <span class="cost-label">Fixed / mo</span>
+        <span class="cost-value amber">$20</span>
+      </div>
+      <div class="cost-pill">
+        <span class="cost-label">Fixed / yr</span>
+        <span class="cost-value amber">$12</span>
+      </div>
+      <div class="cost-pill">
+        <span class="cost-label">Variable</span>
+        <span class="cost-value purple">2.9% / txn</span>
+      </div>
+      <div class="cost-pill">
+        <span class="cost-label">Free tiers</span>
+        <span class="cost-value green">10 tools</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- AI / Coding -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-ai)"></div>
+      <div class="cat-title">AI &amp; Coding</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-ai)">
+        <div class="essential-dot"></div>
+        <div class="tool-left">
+          <div class="tool-icon">🤖</div>
+          <div>
+            <div class="tool-name">Claude</div>
+            <div class="tool-role">AI coding assistant</div>
+          </div>
+        </div>
+        <span class="badge badge-paid">$20 / mo</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-ai)">
+        <div class="tool-left">
+          <div class="tool-icon">🐙</div>
+          <div>
+            <div class="tool-name">GitHub</div>
+            <div class="tool-role">Version control + Copilot</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infra & Deploy -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-infra)"></div>
+      <div class="cat-title">Infra &amp; Deploy</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-infra)">
+        <div class="essential-dot"></div>
+        <div class="tool-left">
+          <div class="tool-icon">▲</div>
+          <div>
+            <div class="tool-name">Vercel</div>
+            <div class="tool-role">Deployment &amp; edge</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-infra)">
+        <div class="tool-left">
+          <div class="tool-icon">🚂</div>
+          <div>
+            <div class="tool-name">Railway</div>
+            <div class="tool-role">Workers &amp; cron jobs</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-infra)">
+        <div class="tool-left">
+          <div class="tool-icon">☁️</div>
+          <div>
+            <div class="tool-name">Cloudflare</div>
+            <div class="tool-role">DNS &amp; CDN</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-infra)">
+        <div class="tool-left">
+          <div class="tool-icon">🌐</div>
+          <div>
+            <div class="tool-name">Namecheap</div>
+            <div class="tool-role">Domain registrar</div>
+          </div>
+        </div>
+        <span class="badge badge-yr">$12 / yr</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend & Data -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-data)"></div>
+      <div class="cat-title">Backend &amp; Data</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-data)">
+        <div class="essential-dot"></div>
+        <div class="tool-left">
+          <div class="tool-icon">⚡</div>
+          <div>
+            <div class="tool-name">Supabase</div>
+            <div class="tool-role">Postgres + Auth + Storage</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-data)">
+        <div class="tool-left">
+          <div class="tool-icon">🔺</div>
+          <div>
+            <div class="tool-name">Upstash</div>
+            <div class="tool-role">Redis / rate limiting</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-data)">
+        <div class="tool-left">
+          <div class="tool-icon">🌲</div>
+          <div>
+            <div class="tool-name">Pinecone</div>
+            <div class="tool-role">Vector DB (or pgvector)</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-data)">
+        <div class="tool-left">
+          <div class="tool-icon">⚙️</div>
+          <div>
+            <div class="tool-name">Trigger.dev</div>
+            <div class="tool-role">Background jobs &amp; workflows</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-auth)"></div>
+      <div class="cat-title">Auth</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-auth)">
+        <div class="essential-dot"></div>
+        <div class="tool-left">
+          <div class="tool-icon">🔐</div>
+          <div>
+            <div class="tool-name">Supabase Auth</div>
+            <div class="tool-role">Built-in (replaces Clerk)</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-auth); opacity: 0.5">
+        <div class="tool-left">
+          <div class="tool-icon">👤</div>
+          <div>
+            <div class="tool-name">Clerk</div>
+            <div class="tool-role">Multi-tenant / orgs only</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Optional</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payments -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-payments)"></div>
+      <div class="cat-title">Payments</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-payments)">
+        <div class="essential-dot"></div>
+        <div class="tool-left">
+          <div class="tool-icon">💳</div>
+          <div>
+            <div class="tool-name">Stripe</div>
+            <div class="tool-role">Payments standard</div>
+          </div>
+        </div>
+        <span class="badge badge-pct">2.9% / txn</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-payments)">
+        <div class="tool-left">
+          <div class="tool-icon">🍋</div>
+          <div>
+            <div class="tool-name">Lemon Squeezy</div>
+            <div class="tool-role">Global VAT handled</div>
+          </div>
+        </div>
+        <span class="badge badge-pct">~5% / txn</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monitoring -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-monitoring)"></div>
+      <div class="cat-title">Monitoring &amp; Observability</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-monitoring)">
+        <div class="tool-left">
+          <div class="tool-icon">🔍</div>
+          <div>
+            <div class="tool-name">Sentry</div>
+            <div class="tool-role">Error tracking</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-monitoring)">
+        <div class="tool-left">
+          <div class="tool-icon">🦔</div>
+          <div>
+            <div class="tool-name">PostHog</div>
+            <div class="tool-role">Analytics &amp; funnels</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-monitoring)">
+        <div class="tool-left">
+          <div class="tool-icon">📡</div>
+          <div>
+            <div class="tool-name">LogSnag</div>
+            <div class="tool-role">Real-time event feed</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Growth -->
+  <div class="category">
+    <div class="cat-header">
+      <div class="cat-dot" style="background:var(--cat-growth)"></div>
+      <div class="cat-title">Growth &amp; Comms</div>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card" style="--cat-color: var(--cat-growth)">
+        <div class="tool-left">
+          <div class="tool-icon">✉️</div>
+          <div>
+            <div class="tool-name">Resend</div>
+            <div class="tool-role">Transactional emails</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+      <div class="tool-card" style="--cat-color: var(--cat-growth)">
+        <div class="tool-left">
+          <div class="tool-icon">🔁</div>
+          <div>
+            <div class="tool-name">Loops</div>
+            <div class="tool-role">Newsletter &amp; marketing</div>
+          </div>
+        </div>
+        <span class="badge badge-free">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-note">
+      <span style="color: var(--accent)">●</span> essential &nbsp;·&nbsp; Opaque card = optional / situational<br>
+      Prices as of 2025–2026. Free tiers subject to usage limits.
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Free</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Fixed cost</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Variable</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
